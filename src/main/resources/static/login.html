@@ -1,10 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>InjectionTool</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script src="/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
-$END$
+    <div class="container mt-3">
+        <h2>Login Page</h2>
+
+        <div id="loginError" class="alert alert-danger d-none mt-3" role="alert"></div>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            const error = params.get("error");
+            const box = document.getElementById("loginError");
+
+            if (error === "empty") {
+                box.textContent = "Please enter both a username and a password.";
+                box.classList.remove("d-none");
+            } else if (error === "invalid") {
+                box.textContent = "Invalid username or password.";
+                box.classList.remove("d-none");
+            }
+        </script>
+
+        <form method="POST" action="/login">
+    <div class="mb-3 mt-5">
+        <label for="username" class="form-label">Username:</label>
+        <input type="text" class="form-control w-auto" id="username" placeholder="Username" name="username">
+    </div>
+    <div class="mb-3">
+        <label for="pwd" class="form-label">Password:</label>
+        <input type="text" class="form-control w-auto" id="pwd" placeholder="Enter password" name="pwd">
+    </div>
+        <label for="selectedDb" class="form-label mt-3">Select Database:</label>
+        <select name="selectedDb" class="form-select mb-3 w-auto" id="selectedDb">
+            <option value="postgresql">PostgreSQL</option>
+            <option value="mysql">MySQL</option>
+            <option value="mongodb">MongoDB</option>
+        </select>
+
+    <button type="submit" class="btn btn-outline-primary mt-5">Login</button>
+        </form>
+    </div>
 </body>
 </html>

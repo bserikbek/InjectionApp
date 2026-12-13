@@ -1,0 +1,19 @@
+app:
+  datasource:
+    postgres:
+      url: jdbc:postgresql://127.0.0.1:5433/postgresql_db
+      username: postgres
+      password: bagabu12
+      driver-class-name: org.postgresql.Driver
+    mysql:
+      url: jdbc:mysql://mysql-db:3306/mysql_db?useSSL=false&allowPublicKeyRetrieval=true
+      username: labuser
+      password: change_me_db_password
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+lab:
+  activation-rate: 0.30
+  vulnerabilities:
+    - auth-check
+    - product-search
+    - user-lookup
