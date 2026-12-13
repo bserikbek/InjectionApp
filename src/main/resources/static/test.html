@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Injection Lab - Query Console</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-nav bg-white">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-2 h1">Injection Console</span>
+        <div class="d-flex align-items-center gap-3 text-black">
+            <span>User: <strong id="currentUser"></strong></span>
+            <span class="badge bg-info text-dark fs-6" id="activeDb"> DB: </span>
+            <form action="/logout" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-dark btn-sm">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <!-- Main Query / Payload Window -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Database Query &amp; Payload Window</h5>
+            <div class="d-flex align-items-center gap-2">
+                <label for="endpointSelect" class="form-label mb-0 small text-muted">Target Vector:</label>
+                <select id="endpointSelect" class="form-select form-select-sm w-auto">
+                    <option value="product-search">Product Search (String Concat)</option>
+                    <option value="user-lookup">User Lookup (ID / Name)</option>
+                    <option value="auth-check">Account Verification</option>
+                </select>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label for="queryPayload" class="form-label fw-semibold">Payload / Query Input</label>
+                <textarea id="queryPayload" class="form-control font-monospace" rows="4"
+                          placeholder="Enter search term, SQL injection payload, or JSON filter..."></textarea>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <button id="executeBtn" type="button" class="btn btn-danger px-4">Send Query to DB</button>
+                <span class="text-muted small">Only ~30% of attack vectors are randomly active per startup.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Output Window -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h6 class="mb-0">Database Response</h6>
+            <span id="queryStatus" class="badge bg-secondary">Idle</span>
+        </div>
+        <div class="card-body">
+            <div id="dbErrorBox" class="alert alert-danger font-monospace d-none mb-3"></div>
+            <div id="dbResultContainer" class="table-responsive">
+                <p class="text-muted mb-0">Submit a payload above to inspect database output.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
