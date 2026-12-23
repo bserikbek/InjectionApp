@@ -55,10 +55,10 @@ public class LoginController {
                 return "redirect:/secret.html";
             }
 
-//            return ResponseEntity.ok(result); Another comment. again
+//            return ResponseEntity.ok(result); Another comment. again. change, change, change more
         }
 
-        return "redirect:/lab.html";
+        return "redirect:/tools.html";
     }
 
     @GetMapping("/secret")

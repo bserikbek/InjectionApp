@@ -3,10 +3,380 @@
 <head>
     <meta charset="UTF-8">
     <title>InjectionTool</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script src="/js/bootstrap.bundle.min.js"></script>
 </head>
-<body>
+<body class="bg-light">
 
-    <h1>Lab page</h1>
+    <nav class="navbar navbar-nav bg-white">
+        <div class="container">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+            <span class="navbar-brand mb-2 h1">Injection Tools Console</span>
+                <div class="d-flex align-items-center gap-3 text-black">
+                    <span>User: <strong id="curUser"></strong></span>
+                    <span class="badge bg-info text-primary text-black fs-6 fw-normal"> DB: <strong id="activeDb"></strong></span>
+                    <form id="logoutForm" action="/api/logout" method="POST" class="m-0">
+                        <button type="submit" class="btn btn-outline-dark btn-sm">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Students name search form main -->
+
+    <div class="row g-4 mb-4 mt-4 ms-4 me-4">
+        <!-- Student lookup form -->
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">#1 Student lookup Challenge</h5>
+                </div>
+                <div class="card-body">
+                    <form id="studentSearchForm">
+                        <label for="studentId" class="form-label">Student ID</label>
+                        <div class="input-group">
+                            <input id="studentId"
+                                   name="studentId"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Enter an ID or all"
+                                   autocomplete="off"
+                                   required>
+                            <button type="submit" class="btn btn-outline-dark">Search</button>
+                        </div>
+                        <div class="form-text">
+                            Enter an "ID" for details or “all” to list IDs and names
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNION exercise form -->
+        <div class="col-12 col-lg-6 mt-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">#2 Students lookup and more Challenge</h5>
+                </div>
+                <div class="card-body">
+                    <form id="unionSearchForm">
+                        <label for="unionInput" class="form-label">Student ID</label>
+                        <div class="input-group">
+                            <input id="unionInput"
+                                   name="unionInput"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Enter a search term"
+                                   autocomplete="off"
+                                required>
+                            <button type="submit" class="btn btn-outline-dark">
+                                Search
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            Enter Student "ID" (numeric) for details or “all” to list IDs and names
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- BLIND BOOLEAN INJECTION FORM -->
+
+    <div class="container mt-4">
+        <div class="card w-100 shadow-sm d-flex justify-content-between">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">#3 Thesis Grade Search Challenge</h5>
+            </div>
+
+            <div class="card-body">
+                <p class="small mb-2">Challenge targets:</p>
+                <ul class="small">
+                    <li>ID 2 — Mateo Silva</li>
+                    <li>ID 5 — Leila Haddad</li>
+                    <li>ID 8 — Rafael Costa</li>
+                    <li>ID 11 — Amara Okafor</li>
+                    <li>ID 14 — Ivan Markovic</li>
+                </ul>
+
+                <form id="blindGradeForm">
+                    <label for="graduateId" class="form-label">Graduate ID / condition</label>
+                    <div class="input-group">
+                        <input id="graduateId"
+                               name="graduateId"
+                               type="text"
+                               class="form-control"
+                               placeholder="Enter an ID or condition"
+                               autocomplete="off"
+                               required>
+                        <button type="submit" class="btn btn-outline-dark">Check</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+        <div class="container mt-4">
+            <div class="card w-100 shadow-sm d-flex justify-content-between align-items-center">
+                <div class="card-header w-100 bg-white d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0">Database Response</h6>
+                </div>
+                <div class="card-body w-100 d-flex justify-content-between align-items-center">
+                    <div id="dbErrorBox"
+                         class="alert alert-danger font-monospace d-none mb-3"></div>
+                    <div id="dbResultContainer" class="table-responsive">
+                        <p class="text-muted mb-0">
+                            Student search results will appear here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Database Output Window -->
+
+<!--    <div class="container">-->
+<!--        <div class="card shadow-sm w-100 d-flex justify-content-between align-items-center">-->
+<!--            <div class="card-header w-100 bg-white d-flex justify-content-between align-items-center">-->
+<!--                <h6 class="mb-0">Database Response</h6>-->
+<!--            </div>-->
+<!--            <div class="card-body w-100 d-flex justify-content-between align-items-center">-->
+<!--                <div id="dbErrorBox" class="alert alert-danger font-monospace d-none mb-3"></div>-->
+<!--                <div id="dbResultContainer" class="table-responsive">-->
+<!--                    <p class="text-muted mb-0">Submit a payload above to inspect database output.</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+    <script>
+        fetch("/api/session", { credentials: "same-origin" })
+            .then(response => {
+                if (!response.ok) {
+                    window.location.href = "/login.html";
+                    throw new Error("Not logged in");
+                }
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById("curUser").textContent = data.user;
+                document.getElementById("activeDb").textContent =
+                    data.selectedDb;
+            })
+            .catch(error => {
+                console.error("Could not load session information:", error);
+            });
+    </script>
+
+
+    <script>
+        document.getElementById("logoutForm").addEventListener("submit", async event => {
+            event.preventDefault();
+
+            try {
+                const response = await fetch("/api/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                if (response.ok) {
+                    window.location.href = "/login.html";
+                } else {
+                    console.error("Logout failed:", response.status);
+                }
+            } catch (error) {
+                console.error("Logout request failed:", error);
+            }
+        });
+    </script>
+
+    <!-- Student search form scripts -->
+
+    <script>
+        const studentSearchForm = document.getElementById("studentSearchForm");
+        const resultContainer = document.getElementById("dbResultContainer");
+        const errorBox = document.getElementById("dbErrorBox");
+
+        studentSearchForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            errorBox.classList.add("d-none");
+            errorBox.textContent = "";
+            resultContainer.textContent = "Running student lookup…";
+
+            const params = new URLSearchParams(new FormData(studentSearchForm));
+
+            try {
+                const response = await fetch("/api/tools/student-search", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: params
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Student search failed.");
+                }
+
+                renderStudentRows(data.rows || [], data.count || 0);
+            } catch (error) {
+                resultContainer.replaceChildren();
+                errorBox.textContent = error.message;
+                errorBox.classList.remove("d-none");
+            }
+        });
+
+        <!-- Student search and more Form -->
+
+        const unionSearchForm = document.getElementById("unionSearchForm");
+
+        unionSearchForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            errorBox.classList.add("d-none");
+            errorBox.textContent = "";
+            resultContainer.textContent = "Running UNION query…";
+
+            const params = new URLSearchParams(new FormData(unionSearchForm));
+
+            try {
+                const response = await fetch("/api/tools/union-search", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: params
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "UNION search failed.");
+                }
+
+                renderStudentRows(data.rows || [], data.count || 0);
+            } catch (error) {
+                resultContainer.replaceChildren();
+                errorBox.textContent = error.message;
+                errorBox.classList.remove("d-none");
+            }
+        });
+
+        function renderStudentRows(rows, count) {
+            resultContainer.replaceChildren();
+
+            if (rows.length === 0) {
+                const emptyMessage = document.createElement("p");
+                emptyMessage.className = "text-muted mb-0";
+                emptyMessage.textContent = "No student records found.";
+                resultContainer.appendChild(emptyMessage);
+                return;
+            }
+
+            const summary = document.createElement("p");
+            summary.className = "text-muted";
+            summary.textContent = `${count} record(s) returned`;
+            resultContainer.appendChild(summary);
+
+            const columns = Object.keys(rows[0]);
+            const table = document.createElement("table");
+            table.className = "table table-striped table-bordered table-sm";
+
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+
+            for (const column of columns) {
+                const th = document.createElement("th");
+                th.scope = "col";
+                th.textContent = column;
+                headerRow.appendChild(th);
+            }
+
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement("tbody");
+
+            for (const row of rows) {
+                const tr = document.createElement("tr");
+
+                for (const column of columns) {
+                    const td = document.createElement("td");
+                    td.textContent =
+                        row[column] == null ? "" : String(row[column]);
+                    tr.appendChild(td);
+                }
+
+                tbody.appendChild(tr);
+            }
+
+            table.appendChild(tbody);
+            resultContainer.appendChild(table);
+        }
+    </script>
+
+    <script>
+
+        const blindGradeForm = document.getElementById("blindGradeForm");
+
+        blindGradeForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            errorBox.classList.add("d-none");
+            errorBox.textContent = "";
+            resultContainer.textContent = "Checking condition…";
+
+            const params = new URLSearchParams(new FormData(blindGradeForm));
+
+            try {
+                const response = await fetch("/api/tools/blind-grade-check", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: params
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Grade check failed.");
+                }
+
+                resultContainer.textContent = data.message;
+            } catch (error) {
+                resultContainer.replaceChildren();
+                errorBox.textContent = error.message;
+                errorBox.classList.remove("d-none");
+            }
+        });
+
+    </script>
 
 </body>
 </html>

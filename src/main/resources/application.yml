@@ -1,19 +1,32 @@
 app:
   datasource:
     postgres:
-      url: jdbc:postgresql://127.0.0.1:5433/postgresql_db
-      username: postgres
-      password: bagabu12
-      driver-class-name: org.postgresql.Driver
-    mysql:
-      url: jdbc:mysql://mysql-db:3306/mysql_db?useSSL=false&allowPublicKeyRetrieval=true
-      username: labuser
-      password: change_me_db_password
-      driver-class-name: com.mysql.cj.jdbc.Driver
+      lookup:
+        url: jdbc:postgresql://127.0.0.1:5433/postgresql_db
+        username: lookupinj
+        password: manishtana12
+        driver-class-name: org.postgresql.Driver
+      blind:
+        url: jdbc:postgresql://127.0.0.1:5433/postgresql_db
+        username: blindboolinj
+        password: manishtana12
+        driver-class-name: org.postgresql.Driver
 
+    mysql:
+      lookup:
+        url: jdbc:mysql://127.0.0.1:3307/enterprise_db?useSSL=false&allowPublicKeyRetrieval=true
+        username: lookupinj
+        password: manishtana12
+        driver-class-name: com.mysql.cj.jdbc.Driver
+      blind:
+        url: jdbc:mysql://127.0.0.1:3307/enterprise_db?useSSL=false&allowPublicKeyRetrieval=true
+        username: blindboolinj
+        password: manishtana12
+        driver-class-name: com.mysql.cj.jdbc.Driver
 lab:
   activation-rate: 0.30
   vulnerabilities:
     - auth-check
-    - product-search
-    - user-lookup
+    - professor-lookup
+#    - blind-bool
+#    - student-lookup

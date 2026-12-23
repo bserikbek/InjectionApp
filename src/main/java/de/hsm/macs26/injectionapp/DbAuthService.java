@@ -11,16 +11,16 @@ import java.util.Map;
 @Service
 public class DbAuthService {
 
-    private final JdbcTemplate postgresJdbcTemplate;
-    private final JdbcTemplate mysqlJdbcTemplate;
+    private final JdbcTemplate postgresLookupJdbcTemplate;
+    private final JdbcTemplate mysqlLookupJdbcTemplate;
     private final VulnerabilityStateService vulnerabilityState;
 
     public DbAuthService(
-            @Qualifier("postgresJdbcTemplate") JdbcTemplate postgresJdbcTemplate,
-            @Qualifier("mysqlJdbcTemplate") JdbcTemplate mysqlJdbcTemplate,
+            @Qualifier("postgresLookupJdbcTemplate") JdbcTemplate postgresLookupJdbcTemplate,
+            @Qualifier("mysqlLookupJdbcTemplate") JdbcTemplate mysqlLookupJdbcTemplate,
             VulnerabilityStateService vulnerabilityState) {
-        this.postgresJdbcTemplate = postgresJdbcTemplate;
-        this.mysqlJdbcTemplate = mysqlJdbcTemplate;
+        this.postgresLookupJdbcTemplate = postgresLookupJdbcTemplate;
+        this.mysqlLookupJdbcTemplate = mysqlLookupJdbcTemplate;
         this.vulnerabilityState = vulnerabilityState;
     }
 
@@ -31,9 +31,9 @@ public class DbAuthService {
         JdbcTemplate targetTemplate;
         if ("postgresql".equals(db) || "postgres".equals(db)) {
             db = "postgresql";
-            targetTemplate = postgresJdbcTemplate;
+            targetTemplate = postgresLookupJdbcTemplate;
         } else if ("mysql".equals(db)) {
-            targetTemplate = mysqlJdbcTemplate;
+            targetTemplate = mysqlLookupJdbcTemplate;
         } else {
             response.put("authenticated", false);
             response.put("message", "Unsupported database selected for SQL authentication: " + selectedDb);
